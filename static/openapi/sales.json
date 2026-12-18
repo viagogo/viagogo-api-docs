@@ -175,6 +175,21 @@
             }
           }
         ],
+        "requestBody": {
+          "x-name": "body",
+          "content": {
+            "application/json": {
+              "schema": {
+                "nullable": true,
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/PutShipmentRequest"
+                  }
+                ]
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "",
@@ -2235,6 +2250,17 @@
           }
         }
       },
+      "PutShipmentRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label_size": {
+            "type": "string",
+            "description": "The desired size of the shipping label. Supported values are \"a4\" and \"4x6\". Omit or send null to use the server default.",
+            "nullable": true
+          }
+        }
+      },
       "ETicketUploads": {
         "type": "object",
         "additionalProperties": false,
@@ -3225,6 +3251,14 @@
             "nullable": true
           },
           "email_address": {
+            "type": "string",
+            "nullable": true
+          },
+          "mobile_phone_number": {
+            "type": "string",
+            "nullable": true
+          },
+          "country_code_prefix": {
             "type": "string",
             "nullable": true
           },
